@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 # Agent rules
 - Site text lives in src/lib/i18n.tsx dictionaries (en/te/hi); add every new string to all languages. Why: site must be switchable by language.
+- Uploaded product photos use CDN asset pointers and uncropped gallery images; omit category photos when none match rather than misrepresenting a product.

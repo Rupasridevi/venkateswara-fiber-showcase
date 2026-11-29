@@ -2,10 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LANGS, LanguageProvider, useI18n, type Lang } from "@/lib/i18n";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { AssistantPanel } from "@/components/assistant-panel";
-import hero from "@/assets/hero-sheets.jpg";
-import turbo from "@/assets/turbo-ventilator.jpg";
-import colored from "@/assets/colored-sheets.jpg";
-import raw from "@/assets/raw-materials.jpg";
+import photo01 from "@/assets/fiber-product-01.jpg.asset.json";
+import photo02 from "@/assets/fiber-product-02.jpg.asset.json";
+import photo03 from "@/assets/fiber-product-03.jpg.asset.json";
+import photo04 from "@/assets/fiber-product-04.jpg.asset.json";
+import photo05 from "@/assets/fiber-product-05.jpg.asset.json";
+import photo06 from "@/assets/fiber-product-06.jpg.asset.json";
+import photo07 from "@/assets/fiber-product-07.jpg.asset.json";
+import photo08 from "@/assets/fiber-product-08.jpg.asset.json";
+import photo09 from "@/assets/fiber-product-09.jpg.asset.json";
+import photo10 from "@/assets/fiber-product-10.jpg.asset.json";
+import photo11 from "@/assets/fiber-product-11.jpg.asset.json";
+import photo12 from "@/assets/fiber-product-12.jpg.asset.json";
+import photo13 from "@/assets/fiber-product-13.jpg.asset.json";
+import photo14 from "@/assets/fiber-product-14.jpg.asset.json";
+import photo15 from "@/assets/fiber-product-15.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +39,7 @@ export const Route = createFileRoute("/")({
 const PHONES = ["9246491992", "9247169743"];
 // The real visiting card, uploaded as app media (see src/assets/visiting-card.jpg.asset.json).
 const CARD_IMG = "/__l5e/assets-v1/d180fcaa-77ba-4696-86e4-2e95f330db96/visiting-card.jpg";
-const swatches = ["bg-sheet-green", "bg-sheet-blue", "bg-sheet-white", "bg-sheet-orange"];
+const productPhotos = [photo01, photo02, photo03, photo04, photo05, photo06, photo07, photo08, photo09, photo10, photo11, photo12, photo13, photo14, photo15];
 
 function LanguageSwitch() {
   const { lang, setLang, t } = useI18n();
@@ -63,7 +74,8 @@ function LanguageSwitch() {
 
 function Home() {
   const { t } = useI18n();
-  const productImgs = [colored, turbo, raw];
+  // No ventilator photo was supplied; keep its details without a sample image.
+  const productImgs = [photo01.url, null, photo15.url];
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
@@ -133,7 +145,9 @@ function Home() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {t.products.map((p, i) => (
             <article key={p.t} className="overflow-hidden rounded-xl border bg-card shadow-sm">
-              <img src={productImgs[i]} alt={p.t} loading="lazy" width={1024} height={1024} className="aspect-[4/3] w-full object-cover" />
+              {productImgs[i] && (
+                <img src={productImgs[i] ?? undefined} alt={p.t} loading="lazy" className="aspect-[4/3] w-full bg-secondary object-contain" />
+              )}
               <div className="p-5">
                 <h3 className="font-display text-xl font-bold text-primary">{p.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
@@ -151,13 +165,16 @@ function Home() {
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-display text-3xl font-bold md:text-4xl">{t.designsTitle}</h2>
           <p className="mt-2 text-muted-foreground">{t.designsText}</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.designs.map((d, i) => (
-              <div key={d.t} className="rounded-xl bg-card p-4 shadow-sm">
-                <div className={`h-40 rounded-lg corrugated ${swatches[i]}`} />
-                <h3 className="mt-4 font-display text-lg font-bold">{d.t}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{d.d}</p>
-              </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {productPhotos.map((photo, i) => (
+              <figure key={photo.asset_id} className="overflow-hidden rounded-lg border bg-card">
+                <img
+                  src={photo.url}
+                  alt={`${t.designsTitle} — ${i + 1}`}
+                  loading="lazy"
+                  className="aspect-[3/4] w-full object-contain"
+                />
+              </figure>
             ))}
           </div>
 
@@ -191,12 +208,12 @@ function Home() {
       <section id="about" className="mx-auto max-w-5xl px-4 py-20">
         <div className="grid items-center gap-10 md:grid-cols-2">
           <img
-            src={hero}
+            src={photo01.url}
             alt=""
             loading="lazy"
-            width={1600}
-            height={912}
-            className="h-full max-h-80 w-full rounded-2xl object-cover shadow-md"
+            width={1599}
+            height={899}
+            className="w-full rounded-lg object-contain shadow-md"
           />
           <div className="text-center md:text-left">
             <h2 className="font-display text-3xl font-bold md:text-4xl">{t.aboutTitle}</h2>
