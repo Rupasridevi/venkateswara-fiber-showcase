@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LANGS, LanguageProvider, useI18n, type Lang } from "@/lib/i18n";
+import { EnquiryForm } from "@/components/enquiry-form";
+import { AssistantPanel } from "@/components/assistant-panel";
 import hero from "@/assets/hero-sheets.jpg";
 import turbo from "@/assets/turbo-ventilator.jpg";
 import colored from "@/assets/colored-sheets.jpg";
@@ -24,58 +26,104 @@ export const Route = createFileRoute("/")({
 });
 
 const PHONES = ["9246491992", "9247169743"];
+// The real visiting card, uploaded as app media (see src/assets/visiting-card.jpg.asset.json).
+const CARD_IMG = "/__l5e/assets-v1/d180fcaa-77ba-4696-86e4-2e95f330db96/visiting-card.jpg";
 const swatches = ["bg-sheet-green", "bg-sheet-blue", "bg-sheet-white", "bg-sheet-orange"];
 
+function LanguageSwitch() {
+  const { lang, setLang, t } = useI18n();
+  return (
+    <div
+      role="group"
+      aria-label={t.langLabel}
+      className="flex shrink-0 items-center gap-1 rounded-full border bg-card p-1 shadow-sm"
+    >
+      <span aria-hidden className="px-1.5 text-sm">
+        🌐
+      </span>
+      {LANGS.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          onClick={() => setLang(l.code)}
+          aria-pressed={lang === l.code}
+          className={
+            "rounded-full px-3 py-1.5 text-sm font-semibold transition-colors " +
+            (lang === l.code
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground")
+          }
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Home() {
-  const { t, lang, setLang } = useI18n();
+  const { t } = useI18n();
   const productImgs = [colored, turbo, raw];
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <a href="#top" className="min-w-0">
-            <span className="block truncate font-display text-lg font-bold text-primary">{t.name}</span>
+            <span className="block truncate font-display text-base font-bold text-primary md:text-lg">
+              {t.name}
+            </span>
           </a>
-          <nav className="hidden gap-6 text-sm font-medium md:flex">
+          <nav className="hidden gap-6 text-sm font-medium lg:flex">
             <a href="#products" className="hover:text-primary">{t.nav.products}</a>
             <a href="#designs" className="hover:text-primary">{t.nav.designs}</a>
             <a href="#about" className="hover:text-primary">{t.nav.about}</a>
+            <a href="#enquiry" className="hover:text-primary">{t.formTitle}</a>
             <a href="#contact" className="hover:text-primary">{t.nav.contact}</a>
           </nav>
-          <label className="flex shrink-0 items-center gap-2 text-sm">
-            <span aria-hidden>🌐</span>
-            <span className="sr-only">Language</span>
-            <select
-              aria-label="Language"
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
-              className="rounded-md border bg-card px-2 py-1.5 text-sm"
-            >
-              {LANGS.map((l) => (
-                <option key={l.code} value={l.code}>{l.label}</option>
-              ))}
-            </select>
-          </label>
+          <LanguageSwitch />
         </div>
       </header>
 
-      <section id="top" className="relative overflow-hidden">
-        <img src={hero} alt="" width={1600} height={912} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="relative mx-auto max-w-6xl px-4 py-28 text-primary-foreground md:py-40">
-          <p className="mb-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-foreground">
-            Vijayawada · Fiber Sheets · Ventilators
+      {/* Welcome card: the visiting card photo sits behind this full-screen card. */}
+      <section id="top" className="relative flex min-h-[92vh] items-center justify-center overflow-hidden">
+        <img
+          src={CARD_IMG}
+          alt=""
+          width={899}
+          height={1599}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-welcome-overlay" />
+        <div className="relative mx-auto max-w-3xl px-4 py-16 text-center text-primary-foreground">
+          <p className="mb-4 inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-accent-foreground">
+            {t.welcome}
           </p>
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight md:text-6xl">{t.name}</h1>
-          <p className="mt-4 max-w-2xl text-lg font-semibold md:text-xl">{t.tagline}</p>
-          <p className="mt-3 max-w-xl opacity-90">{t.heroText}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={`tel:+91${PHONES[0]}`} className="rounded-md bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-lg hover:opacity-90">
+          <h1 className="font-display text-4xl font-extrabold leading-tight drop-shadow-md md:text-6xl">
+            {t.name}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg font-semibold md:text-2xl">{t.tagline}</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm opacity-90 md:text-base">{t.welcomeText}</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <a
+              href="#products"
+              className="rounded-md bg-accent px-7 py-3 font-semibold text-accent-foreground shadow-lg hover:opacity-90"
+            >
+              {t.enter}
+            </a>
+            <a
+              href={`tel:+91${PHONES[0]}`}
+              className="rounded-md border border-primary-foreground/70 px-7 py-3 font-semibold hover:bg-primary-foreground/10"
+            >
               📞 {t.callNow}
             </a>
-            <a href="#designs" className="rounded-md border border-primary-foreground/60 px-6 py-3 font-semibold hover:bg-primary-foreground/10">
-              {t.seeDesigns}
-            </a>
+          </div>
+          <div className="mx-auto mt-10 max-w-md rounded-xl border border-primary-foreground/25 bg-primary-foreground/10 p-4 text-sm backdrop-blur-sm">
+            <p className="font-semibold">
+              {t.owner}: {t.ownerName}
+            </p>
+            <p className="mt-1 opacity-90">{t.addressText}</p>
+            <p className="mt-2 font-semibold tracking-wide">{PHONES.join(" · ")}</p>
           </div>
         </div>
       </section>
@@ -93,6 +141,10 @@ function Home() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-4 pb-20">
+        <AssistantPanel />
       </section>
 
       <section id="designs" className="bg-secondary py-20">
@@ -136,9 +188,29 @@ function Home() {
         </div>
       </section>
 
-      <section id="about" className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <h2 className="font-display text-3xl font-bold md:text-4xl">{t.aboutTitle}</h2>
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{t.aboutText}</p>
+      <section id="about" className="mx-auto max-w-5xl px-4 py-20">
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <img
+            src={hero}
+            alt=""
+            loading="lazy"
+            width={1600}
+            height={912}
+            className="h-full max-h-80 w-full rounded-2xl object-cover shadow-md"
+          />
+          <div className="text-center md:text-left">
+            <h2 className="font-display text-3xl font-bold md:text-4xl">{t.aboutTitle}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{t.aboutText}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="enquiry" className="mx-auto max-w-3xl px-4 py-20">
+        <h2 className="font-display text-3xl font-bold md:text-4xl">{t.formTitle}</h2>
+        <p className="mt-2 text-muted-foreground">{t.formText}</p>
+        <div className="mt-8">
+          <EnquiryForm />
+        </div>
       </section>
 
       <section id="contact" className="bg-primary py-20 text-primary-foreground">
@@ -147,7 +219,7 @@ function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="rounded-xl bg-primary-foreground/10 p-6">
               <p className="text-sm uppercase opacity-80">{t.owner}</p>
-              <p className="mt-2 text-xl font-bold">Bhaskar R</p>
+              <p className="mt-2 text-xl font-bold">{t.ownerName}</p>
             </div>
             <div className="rounded-xl bg-primary-foreground/10 p-6">
               <p className="text-sm uppercase opacity-80">{t.phone}</p>

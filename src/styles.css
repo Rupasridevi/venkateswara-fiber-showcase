@@ -171,3 +171,12 @@
 @utility corrugated {
   background-image: repeating-linear-gradient(90deg, oklch(1 0 0 / 0.35) 0 6px, oklch(1 0 0 / 0) 6px 22px, oklch(0 0 0 / 0.15) 22px 28px, oklch(0 0 0 / 0) 28px 40px);
 }
+/*
+ * Welcome screen scrim: keeps the visiting-card photo readable as a backdrop
+ * while echoing the card's own palette (deep green field, magenta footer band).
+ */
+@utility bg-welcome-overlay {
+  background:
+    radial-gradient(115% 80% at 50% 45%, oklch(0.24 0.06 158 / 0.87), oklch(0.15 0.045 160 / 0.96) 75%),
+    linear-gradient(180deg, oklch(0.15 0.045 160 / 0.6), oklch(0.34 0.13 340 / 0.45));
+}
